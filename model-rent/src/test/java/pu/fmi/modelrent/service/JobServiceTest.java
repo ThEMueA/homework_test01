@@ -58,6 +58,28 @@ public class JobServiceTest {
        assertEquals(0, expectedPrice.compareTo(job.getPrice()));
     }
 
+    @Test
+    void testThatStudentCannotUseLargeModel(){
+
+        Client client = new Client(
+                "Tsvetan Ivanov",
+                Role.STUDENT);
+
+        Executable task = () -> jobService.submitJob(client,
+                "rodopi-large-1",
+                10_000);
+
+        ModelRentException exception = assertThrowsExactly(
+                ModelRentException.class,
+                task
+        );
+
+        assertEquals(
+                "Role does not allow this model",
+                exception.getMessage()
+        );
+    }
+
     
     
     @Test
