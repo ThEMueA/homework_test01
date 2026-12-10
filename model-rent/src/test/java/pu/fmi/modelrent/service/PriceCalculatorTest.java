@@ -72,7 +72,7 @@ public class PriceCalculatorTest {
         "TEACHER,           2000000,    576.00",
     })
     @DisplayName("Цена за различни роли и обеми")
-    void testWhenRoleIsNull(String role, String tokens, String val){
+    void testDiscountMethod(String role, String tokens, String val){
     	
     	BigDecimal calculatedPrice =
                  priceCalculator.calculate(
