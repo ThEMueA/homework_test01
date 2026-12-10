@@ -61,8 +61,8 @@ public class JobServiceTest {
     
     
     @Test
-    @DisplayName("Тестваме, че студент не може да ползва голям модел")
-    void testThatStudentCannotUseLargeModel(){
+    @DisplayName("Тестваме, че студент не може да ползва модел ако е прехвърлил лимита")
+    void testThatStudentCannotUseModel(){
 
         Client client = new Client(
                 "Iliyan Ilchev",
